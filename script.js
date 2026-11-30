@@ -182,8 +182,16 @@ function renderizarCatalogo(productos) {
       <img src="${prod.imagen || 'https://placehold.co/200x200/eceff3/2b0b7d/png?text=M%26S+Tech'}" alt="${prod.nombre}">
       <h3>${prod.nombre}</h3>
       <p>${f(prod.precio)}</p>
-      <button class="pay" style="margin-top:auto;" onclick='agregarAlCarrito(${JSON.stringify(prod)})'>+ Añadir</button>
     `;
+
+    const btnAdd = document.createElement("button");
+    btnAdd.type = "button";
+    btnAdd.className = "pay";
+    btnAdd.style.marginTop = "auto";
+    btnAdd.textContent = "+ Añadir";
+    btnAdd.addEventListener("click", () => window.agregarAlCarrito(prod));
+
+    card.appendChild(btnAdd);
     catalogoUI.appendChild(card);
   });
 }
@@ -259,8 +267,16 @@ function renderizarPromociones() {
         <span style="text-decoration:line-through; color:var(--mut); font-size:13px; margin-right:6px;">${f(promo.precioOriginal)}</span>
         <strong style="color:var(--ac); font-size:16px;">${f(promo.precio)}</strong>
       </p>
-      <button class="pay" style="margin-top:auto;" onclick='agregarAlCarrito(${JSON.stringify(prodParaCarrito)})'>+ Añadir Promo</button>
     `;
+
+    const btnAdd = document.createElement('button');
+    btnAdd.type = 'button';
+    btnAdd.className = 'pay';
+    btnAdd.style.marginTop = 'auto';
+    btnAdd.textContent = '+ Añadir Promo';
+    btnAdd.addEventListener('click', () => window.agregarAlCarrito(prodParaCarrito));
+
+    card.appendChild(btnAdd);
     gridPromo.appendChild(card);
   });
 }
@@ -788,12 +804,18 @@ function configurarAutenticacion() {
       e.preventDefault();
       const email = $('#reg-email').value;
       const password = $('#reg-pass').value;
-      const { error } = await supabaseClient.auth.signUp({ email, password });
+      const { error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: 'https://mstech128-max.github.io/MS-tech/index.html'
+        }
+      });
 
       if (error) {
         $('#err-reg').textContent = error.message;
       } else {
-        alert('¡Registro exitoso! Revisa tu correo o inicia sesión.');
+        alert('¡Registro exitoso! Revisa tu correo para confirmar o inicia sesión.');
         tabLogin.click();
       }
     };
