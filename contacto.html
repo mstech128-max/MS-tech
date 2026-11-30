@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contáctenos - M&S Tech</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="contacto">
+
+  <div class="sim">¿Tienes dudas sobre algún equipo o pedido? Escríbenos</div>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="M&S Tech Logo"></a>
+      </div>
+
+ <!-- Nombre de la tienda centrado -->
+    <div class="header-center">
+      <a href="index.html" class="brand-title">M&amp;S <span>TECH</span></a>
+    </div>
+
+    </div>
+    <div class="header-right">
+      <a href="index.html" class="btn-auth">Tienda</a>
+      <a href="acerca.html" class="btn-auth">Acerca de</a>
+      <a href="carrito.html" id="btn-carrito-icono" class="btn-carrito">
+        🛒 Carrito (<span id="contador-carrito">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap wrap-narrow">
+    <h1>Contáctenos</h1>
+    <p class="sub">Estamos disponibles para ayudarte con cotizaciones, garantías y soporte.</p>
+
+    <section class="slip">
+      <h2>Envíanos un Mensaje</h2>
+      <form id="form-contacto">
+        <label for="c-nombre">Nombre Completo</label>
+        <input type="text" id="c-nombre" class="fld" required placeholder="Ej. Ana Gómez">
+
+        <label for="c-email">Correo Electrónico</label>
+        <input type="email" id="c-email" class="fld" required placeholder="tu@correo.com">
+
+        <label for="c-asunto">Asunto</label>
+        <input type="text" id="c-asunto" class="fld" required placeholder="Consulta sobre disponibilidad / garantía">
+
+        <label for="c-mensaje">Mensaje</label>
+        <textarea id="c-mensaje" class="fld" rows="4" required placeholder="Escribe aquí tu consulta..."></textarea>
+
+        <button type="submit" class="pay">Enviar Mensaje</button>
+      </form>
+
+      <div id="contacto-ok" style="display: none; margin-top: 14px; padding: 12px; background: #e6f4ea; color: var(--ok); border-radius: 6px; font-weight: 600;">
+        ✔ ¡Mensaje enviado! Nuestro equipo de M&S Tech te responderá pronto.
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--bd); margin: 22px 0;">
+
+      <h3>Información Directa</h3>
+      <p style="margin: 6px 0;">📍 <strong>Ubicación:</strong> Vía España, Ciudad de Panamá, Panamá</p>
+      <p style="margin: 6px 0;">📞 <strong>Teléfono / WhatsApp:</strong> +507 6000-0000</p>
+      <p style="margin: 6px 0;">✉️ <strong>Correo:</strong> soporte@mstechpanama.com</p>
+      <p style="margin: 6px 0;">🕒 <strong>Horario:</strong> Lunes a Sábado, 9:00 a.m. – 6:00 p.m.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 M&S Tech Panamá · Todos los derechos reservados</p>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="acerca.html">Acerca de</a>
+      <a href="contacto.html">Contáctenos</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

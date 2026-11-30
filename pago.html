@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pasarela de Pago - M&S Tech</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="pago">
+
+  <div class="sim">Modo simulación: no es un pago real ni se conecta a bancos o a Yappy. No uses datos reales.</div>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="M&S Tech Logo"></a>
+      </div>
+
+ <!-- Nombre de la tienda centrado -->
+    <div class="header-center">
+      <a href="index.html" class="brand-title">M&amp;S <span>TECH</span></a>
+    </div>
+
+    </div>
+    <div class="header-right">
+      <a href="carrito.html" class="btn-auth">← Volver al carrito</a>
+      <a href="carrito.html" id="btn-carrito-icono" class="btn-carrito">
+        🛒 Carrito (<span id="contador-carrito">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap wrap-narrow">
+    <h1>Finalizar Compra</h1>
+    <p class="sub">Elige cómo quieres pagar tu pedido en M&S Tech.</p>
+
+    <section class="slip" id="panel-checkout">
+      <h2>Resumen del Pedido</h2>
+      <ul id="items-carrito-resumen">
+        <li class="empty-msg">No hay productos para pagar</li>
+      </ul>
+
+      <div class="row"><span>Subtotal</span><span id="sub">$0.00</span></div>
+      <div class="row" id="fila-descuento" style="display:none; color:var(--ok);"><span>Descuento (10%)</span><span id="desc">-$0.00</span></div>
+      <div class="row"><span>Envío</span><span id="envio">$0.00</span></div>
+      <div class="row"><span>ITBMS (7%)</span><span id="tax">$0.00</span></div>
+      <div class="row t"><span>Total</span><span id="tot">$0.00</span></div>
+
+      <div id="formView">
+        <!-- 1. Datos de Facturación y Entrega -->
+        <div style="background:#f8fafc; border:1px solid var(--bd); border-radius:8px; padding:14px; margin-bottom:16px;">
+          <h3 style="margin-top:0; margin-bottom:10px; font-size:15px;">1. Datos de Facturación y Entrega</h3>
+
+          <label for="f-nombre">Nombre Completo o Razón Social *</label>
+          <input type="text" id="f-nombre" class="fld" placeholder="Ej. Carlos Pérez / Consumidor Final" required>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label for="f-ruc">Cédula / RUC (Opcional)</label>
+              <input type="text" id="f-ruc" class="fld" placeholder="Ej. 8-888-8888 / N/A">
+            </div>
+            <div>
+              <label for="f-entrega">Método de Entrega</label>
+              <select id="f-entrega" class="fld">
+                <option value="retiro">Retiro en Tienda ($0.00)</option>
+                <option value="delivery">Delivery Ciudad de Panamá ($5.00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="grupo-direccion" style="display:none;">
+            <label for="f-direccion">Dirección exacta de entrega *</label>
+            <input type="text" id="f-direccion" class="fld" placeholder="Barriada, calle, edificio / casa, referencia">
+          </div>
+
+          <label for="f-cupon">Cupón Promocional</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="f-cupon" class="fld" style="margin-bottom:0;" placeholder="Ej. MSTECH10">
+            <button type="button" id="btn-aplicar-cupon" class="btn-auth" style="white-space:nowrap; cursor:pointer;">Aplicar</button>
+          </div>
+          <small id="msg-cupon" style="display:block; margin-top:4px; font-weight:600;"></small>
+        </div>
+
+        <label>2. Método de pago</label>
+        <div class="methods">
+          <button class="m on" data-m="yappy" aria-pressed="true">📱<span>Yappy</span></button>
+          <button class="m" data-m="card" aria-pressed="false">💳<span>Tarjeta</span></button>
+          <button class="m" data-m="cash" aria-pressed="false">💵<span>Efectivo</span></button>
+        </div>
+
+        <!-- Yappy -->
+        <div id="p-yappy">
+          <label for="ph">Número de celular registrado en Yappy</label>
+          <div class="ph"><span>+507</span><input id="ph" type="tel" inputmode="numeric" placeholder="6123-4567" maxlength="9" autocomplete="off"></div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="pay" id="payBtn">Pagar con Yappy</button>
+        </div>
+
+        <!-- Tarjeta -->
+        <div id="p-card" hidden>
+          <label for="cn">Datos de la tarjeta</label>
+          <input class="fld" id="cn" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19" autocomplete="off">
+          <input class="fld" id="cm" placeholder="Nombre en la tarjeta" autocomplete="off">
+          <div class="two">
+            <input class="fld" id="ce" inputmode="numeric" placeholder="MM/AA" maxlength="5" autocomplete="off">
+            <input class="fld" id="cv" inputmode="numeric" placeholder="CVV" maxlength="3" autocomplete="off">
+          </div>
+          <p class="err" id="err2" role="alert"></p>
+          <button class="pay" id="cardBtn">Pagar con tarjeta</button>
+        </div>
+
+        <!-- Efectivo -->
+        <div id="p-cash" hidden>
+          <label for="cb">¿Con qué billete pagarás al recibir?</label>
+          <div class="ph"><span>$</span><input id="cb" type="number" min="0" step="1" inputmode="decimal" placeholder="50"></div>
+          <p class="cap" id="chg" style="text-align:left;margin:6px 0 0;min-height:22px"></p>
+          <p class="err" id="err3" role="alert"></p>
+          <button class="pay" id="cashBtn">Reservar y pagar en efectivo</button>
+        </div>
+      </div>
+
+      <div id="waitView" class="state" hidden>
+        <div class="spin"></div>
+        <h3>Confirma el pago en tu app Yappy</h3>
+        <p style="color:var(--mut);margin:6px 0 0">Enviamos la solicitud al <b id="wph"></b>. Vence en <b id="wl"></b> s.</p>
+      </div>
+
+      <div id="procView" class="state" hidden>
+        <div class="spin"></div>
+        <h3>Procesando tu pago</h3>
+        <p style="color:var(--mut);margin:6px 0 0">Verificando con tu banco…</p>
+      </div>
+
+      <div id="doneView" class="state" hidden></div>
+    </section>
+  </main>
+
+<footer class="footer">
+    <p>&copy; 2026 M&S Tech Panamá · Todos los derechos reservados</p>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="acerca.html">Acerca de</a>
+      <a href="contacto.html">Contáctenos</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

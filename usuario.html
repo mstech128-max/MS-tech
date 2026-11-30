@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mi Cuenta - M&S Tech</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="usuario">
+
+  <div class="sim">Panel de Cliente · M&S Tech Panamá</div>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="M&S Tech Logo"></a>
+      </div>
+    </div>
+
+     <!-- Nombre de la tienda centrado -->
+    <div class="header-center">
+      <a href="index.html" class="brand-title">M&amp;S <span>TECH</span></a>
+    </div>
+
+    <div class="header-right">
+      <a href="index.html" class="btn-auth">Tienda</a>
+    
+      <a href="carrito.html" id="btn-carrito-icono" class="btn-carrito">
+        🛒 Carrito (<span id="contador-carrito">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap wrap-narrow">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+      <div>
+        <h1 style="margin:0;">Mi Cuenta</h1>
+        <p class="sub" id="user-email-subtitle" style="margin:4px 0 0 0;">Cargando perfil...</p>
+      </div>
+      <button type="button" id="btn-cerrar-sesion-perfil" class="btn-auth" style="background:var(--bad); color:#fff; border-color:var(--bad); cursor:pointer;">Cerrar Sesión</button>
+    </div>
+
+    <!-- Datos del Perfil -->
+    <section class="slip" style="margin-bottom:20px;">
+      <h2>Datos Personales y de Facturación</h2>
+      <p style="font-size:13px; color:var(--mut); margin-top:-6px; margin-bottom:14px;">
+        Estos datos se rellenarán automáticamente cuando vayas a finalizar una compra.
+      </p>
+
+      <form id="form-perfil">
+        <label for="u-nombre">Nombre Completo o Razón Social</label>
+        <input type="text" id="u-nombre" class="fld" placeholder="Ej. Carlos Pérez">
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label for="u-ruc">Cédula / RUC</label>
+            <input type="text" id="u-ruc" class="fld" placeholder="Ej. 8-888-8888">
+          </div>
+          <div>
+            <label for="u-telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="u-telefono" class="fld" placeholder="Ej. 6000-0000">
+          </div>
+        </div>
+
+        <label for="u-direccion">Dirección Predeterminada de Entrega</label>
+        <input type="text" id="u-direccion" class="fld" placeholder="Barriada, calle, edificio / casa">
+
+        <button type="submit" class="pay">Guardar Cambios</button>
+      </form>
+
+      <div id="perfil-ok" style="display:none; margin-top:12px; padding:10px; background:#e6f4ea; color:var(--ok); border-radius:6px; font-weight:600; font-size:14px;">
+        ✔ ¡Datos actualizados correctamente!
+      </div>
+    </section>
+
+    <!-- Historial de Pedidos -->
+    <section class="slip">
+      <h2>Mis Pedidos Anteriores</h2>
+      <div id="lista-mis-pedidos">
+        <p style="color:var(--mut);">Buscando tus compras...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 M&S Tech Panamá · Todos los derechos reservados</p>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="promociones.html">Promociones</a>
+      <a href="acerca.html">Acerca de</a>
+      <a href="contacto.html">Contáctenos</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

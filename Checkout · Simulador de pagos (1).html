@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout con Yappy · Simulador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eceff3;--paper:#fbfcfd;--tx:#141a22;--mut:#5b6675;--bd:#c9d1db;--ac:#0b6e7a;--acx:#fff;--ok:#157a43;--bad:#b42318;--warn:#a85d00;--tint:#dfe8ee}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--paper:#18212b;--tx:#e8edf3;--mut:#9aa6b5;--bd:#2c3846;--ac:#3cc3d1;--acx:#06242a;--ok:#4ade80;--bad:#ff8a80;--warn:#ffb74d;--tint:#1d2a36}}
+:root[data-theme="dark"]{--bg:#10161d;--paper:#18212b;--tx:#e8edf3;--mut:#9aa6b5;--bd:#2c3846;--ac:#3cc3d1;--acx:#06242a;--ok:#4ade80;--bad:#ff8a80;--warn:#ffb74d;--tint:#1d2a36}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
+.sim{background:var(--warn);color:#111;text-align:center;padding:8px 12px;font-size:14px;font-weight:600}
+.wrap{max-width:1020px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(26px,4vw,38px);margin-bottom:4px}
+.sub{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.slip{background:var(--paper);border:1px solid var(--bd);border-radius:6px;padding:22px}
+.slip h2{font-size:21px;margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--bd)}
+li .e{font-size:24px;width:36px;text-align:center}li .n{flex:1}li small{color:var(--mut);display:block}
+.row{display:flex;justify-content:space-between;padding:4px 0;color:var(--mut)}
+.row.t{color:var(--tx);font-weight:700;font-size:20px;border-top:2px solid var(--tx);margin-top:8px;padding-top:10px}
+label{display:block;font-weight:600;margin:20px 0 6px}
+.ph{display:flex;border:1.5px solid var(--bd);border-radius:6px;overflow:hidden;background:var(--bg)}
+.ph:focus-within{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.ph span{padding:12px;color:var(--mut);border-right:1px solid var(--bd)}
+.ph input{flex:1;border:0;background:transparent;color:var(--tx);font:inherit;padding:12px;min-width:0;outline:0}
+.err{color:var(--bad);min-height:22px;font-size:14px;margin:6px 0 0}
+button{font:inherit;cursor:pointer;border-radius:6px;border:0;padding:13px 18px;font-weight:700}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pay{width:100%;background:var(--ac);color:var(--acx);margin-top:8px;font-size:17px}
+.alt{background:transparent;border:1.5px solid var(--ac);color:var(--ac);width:100%;margin-top:14px}
+.state{text-align:center;padding:10px 0}.state .big{font-size:44px}
+.spin{width:36px;height:36px;border:4px solid var(--tint);border-top-color:var(--ac);border-radius:50%;margin:8px auto 14px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.sum{background:var(--tint);border-radius:6px;padding:12px 14px;text-align:left;margin-top:14px;font-size:15px}
+.sum div{display:flex;justify-content:space-between}
+.phone{width:min(270px,100%);margin:0 auto;background:#0a0f14;border:9px solid #27323e;border-radius:38px;min-height:470px;padding:34px 14px 18px;color:#e8edf3;position:relative}
+.phone::before{content:"";position:absolute;top:10px;left:50%;width:70px;height:7px;margin-left:-35px;background:#27323e;border-radius:6px}
+.idle{text-align:center;margin-top:120px;color:#8a97a6}.idle .big{font-size:56px}
+.idle.confirmado{color:#4ade80}.idle.rechazado{color:#ff8a80}.idle.expirado{color:#ffb74d}
+.notif{background:#16212c;border-radius:16px;padding:16px;margin-top:40px}
+.notif small{color:#8a97a6}.notif h3{font-size:17px;margin:6px 0}
+.amt{font:700 34px "Bricolage Grotesque",system-ui,sans-serif;margin:6px 0}
+.bar{height:5px;background:#27323e;border-radius:3px;margin:12px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:#3cc3d1;transition:width 1s linear}
+.btns{display:flex;gap:10px;margin-top:14px}.btns button{flex:1;padding:11px}
+.no{background:#27323e;color:#e8edf3}.yes{background:#3cc3d1;color:#06242a}
+.logbox{margin-top:28px}.logbox h2{font-size:19px;margin-bottom:8px}
+#log{background:#0a0f14;color:#c8d3df;border-radius:6px;padding:12px 14px;max-height:260px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#log b{color:#3cc3d1;font-weight:400}#log pre{margin:2px 0 8px;color:#9fb0c2;white-space:pre-wrap;overflow-x:auto}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg);border:1.5px solid var(--bd);color:var(--tx);padding:12px 6px;font-size:22px}
+.m span{font-size:14px;font-weight:600}
+.m.on{border-color:var(--ac);background:var(--tint);outline:2px solid var(--ac)}
+.fld{width:100%;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;padding:12px;border-radius:6px;margin-bottom:10px}
+.fld:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc{width:min(330px,100%);aspect-ratio:1.586;margin:0 auto;border-radius:18px;padding:22px;color:#fff;background:linear-gradient(135deg,#0b6e7a,#16324a 60%,#0a1621);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px rgba(10,22,33,.35)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.chip{width:42px;height:30px;border-radius:6px;background:linear-gradient(135deg,#e9d28a,#b98f2c)}
+.cn{font:600 clamp(16px,4.6vw,21px) ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.cr{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.06em;gap:8px}
+.cap{text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+.voucher{background:var(--paper);border:1.5px dashed var(--bd);border-radius:10px;padding:22px;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mut)}
+.qr{width:150px;height:150px;color:#111;background:#fff;padding:8px;border-radius:6px}
+.vc{font:700 22px ui-monospace,Menlo,monospace;color:var(--tx);letter-spacing:.1em}
+.vt{font:700 28px "Bricolage Grotesque",system-ui,sans-serif;color:var(--tx)}
+</style>
+</head>
+<body>
+<div class="sim">Modo simulación: no es un pago real ni se conecta a bancos o a Yappy. No uses datos reales.</div>
+<main class="wrap">
+<h1>Electro PTY</h1>
+<p class="sub">Elige cómo quieres pagar tu pedido.</p>
+<div class="grid">
+<section class="slip">
+<h2>Tu pedido</h2>
+<ul id="items"></ul>
+<div class="row"><span>Subtotal</span><span id="sub"></span></div>
+<div class="row"><span>ITBMS (7%)</span><span id="tax"></span></div>
+<div class="row t"><span>Total</span><span id="tot"></span></div>
+
+<div id="formView">
+<label>Método de pago</label>
+<div class="methods">
+<button class="m on" data-m="yappy" aria-pressed="true">📱<span>Yappy</span></button>
+<button class="m" data-m="card" aria-pressed="false">💳<span>Tarjeta</span></button>
+<button class="m" data-m="cash" aria-pressed="false">💵<span>Efectivo</span></button>
+</div>
+<div id="p-yappy">
+<label for="ph">Número de celular con Yappy</label>
+<div class="ph"><span>+507</span><input id="ph" type="tel" inputmode="numeric" placeholder="6123-4567" maxlength="9" autocomplete="off"></div>
+<p class="err" id="err" role="alert"></p>
+<button class="pay" id="payBtn">Pagar con Yappy</button>
+</div>
+<div id="p-card" hidden>
+<label for="cn">Datos de la tarjeta</label>
+<input class="fld" id="cn" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19" autocomplete="off">
+<input class="fld" id="cm" placeholder="Nombre en la tarjeta" aria-label="Nombre en la tarjeta" autocomplete="off">
+<div class="two"><input class="fld" id="ce" inputmode="numeric" placeholder="MM/AA" maxlength="5" aria-label="Vencimiento" autocomplete="off"><input class="fld" id="cv" inputmode="numeric" placeholder="CVV" maxlength="3" aria-label="CVV" autocomplete="off"></div>
+<p class="err" id="err2" role="alert"></p>
+<button class="pay" id="cardBtn">Pagar con tarjeta</button>
+</div>
+<div id="p-cash" hidden>
+<label for="cb">¿Con qué billete pagarás?</label>
+<div class="ph"><span>$</span><input id="cb" type="number" min="0" step="1" inputmode="decimal" placeholder="250"></div>
+<p class="cap" id="chg" style="text-align:left;margin:6px 0 0;min-height:22px"></p>
+<p class="err" id="err3" role="alert"></p>
+<button class="pay" id="cashBtn">Reservar y pagar en efectivo</button>
+</div>
+</div>
+
+<div id="waitView" class="state" hidden>
+<div class="spin"></div>
+<h3>Confirma el pago en tu app Yappy</h3>
+<p style="color:var(--mut);margin:6px 0 0">Enviamos la solicitud al <b id="wph"></b>. Vence en <b id="wl"></b> s.</p>
+</div>
+
+<div id="procView" class="state" hidden><div class="spin"></div><h3>Procesando tu pago</h3><p style="color:var(--mut);margin:6px 0 0">Verificando con tu banco…</p></div>
+<div id="doneView" class="state" hidden></div>
+</section>
+
+<section aria-label="Vista previa del pago">
+<div id="side-yappy"><div class="phone"><div id="screen"></div></div><p class="cap">Así se vería la solicitud en el celular del cliente.</p></div>
+<div id="side-card" hidden><div class="cc"><div class="top"><div class="chip"></div><b id="ccb"></b></div><div class="cn" id="ccn">•••• •••• •••• ••••</div><div class="cr"><span id="ccm">NOMBRE APELLIDO</span><span id="cce">MM/AA</span></div></div><p class="cap">Prueba: 4242 4242 4242 4242 se aprueba y 4000 0000 0000 0002 se rechaza.</p></div>
+<div id="side-cash" hidden><div class="voucher" id="voucher"><span style="font-size:40px">🧾</span>Tu comprobante con código y QR aparecerá aquí al reservar el pedido.</div></div>
+</section>
+</div>
+
+<section class="logbox"><h2>Registro del servidor (simulado)</h2><div id="log" aria-live="polite"></div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const items=[{n:'Auriculares Bluetooth NovaSound',p:59.99,q:1,e:'🎧'},{n:'Cargador USB-C 65W',p:24.5,q:2,e:'🔌'},{n:'Smartwatch FitPro',p:89,q:1,e:'⌚'}];
+const sub=Number(items.reduce((a,i)=>a+i.p*i.q,0).toFixed(2));
+const tax=Math.round(sub*7)/100;
+const total=Math.round((sub+tax)*100)/100;
+const units=items.reduce((a,i)=>a+i.q,0);
+const TTL=60;
+const f=n=>'$'+n.toFixed(2);
+const fp=d=>d.slice(0,4)+'-'+d.slice(4);
+let S={st:'idle',left:TTL,iv:null,ord:'',ph:''};
+
+$('#items').innerHTML=items.map(i=>`<li><span class="e">${i.e}</span><span class="n">${i.n}<small>Cantidad: ${i.q}</small></span><b>${f(i.p*i.q)}</b></li>`).join('');
+$('#sub').textContent=f(sub);$('#tax').textContent=f(tax);$('#tot').textContent=f(total);
+
+function log(t,o){
+  const d=document.createElement('div');
+  d.innerHTML='<b>'+new Date().toLocaleTimeString('es-PA',{hour12:false})+'</b> '+t+(o?'<pre>'+JSON.stringify(o,null,2)+'</pre>':'');
+  $('#log').appendChild(d);$('#log').scrollTop=1e9;
+}
+function show(v){['form','wait','proc','done'].forEach(x=>$('#'+x+'View').hidden=x!==v);}
+
+function screen(){
+  const s=$('#screen');
+  if(S.st==='idle'){s.innerHTML='<div class="idle">Yappy<br><small>Sin solicitudes de pago</small></div>';return}
+  if(S.st==='pending'){
+    s.innerHTML=`<div class="notif"><small>Yappy · ahora</small><h3>Electro PTY te solicita un pago</h3><div class="amt">${f(total)}</div><small>Orden ${S.ord}</small><div class="bar"><i id="pb" style="width:100%"></i></div><small id="pl">Vence en ${S.left} s</small><div class="btns"><button class="no" id="bNo">Rechazar</button><button class="yes" id="bYes">Aceptar</button></div></div>`;
+    $('#bNo').onclick=()=>answer('rechazado');$('#bYes').onclick=()=>answer('confirmado');
+    requestAnimationFrame(()=>{const b=$('#pb');if(b)b.style.width=((S.left-1)/TTL*100)+'%'});
+    return;
+  }
+  const m={confirmado:['✔','Pago enviado'],rechazado:['✖','Pago rechazado'],expirado:['⏱','Solicitud vencida']}[S.st];
+  s.innerHTML=`<div class="idle ${S.st}"><div class="big">${m[0]}</div>${m[1]}</div>`;
+}
+
+function tick(){
+  S.left--;
+  if(S.left<=0){answer('expirado');return}
+  $('#wl').textContent=S.left;
+  const l=$('#pl'),b=$('#pb');
+  if(l)l.textContent='Vence en '+S.left+' s';
+  if(b)b.style.width=((S.left-1)/TTL*100)+'%';
+}
+
+function pay(){
+  const d=$('#ph').value.replace(/\D/g,'');
+  if(d.length!==8){$('#err').textContent='Escribe un número de 8 dígitos, por ejemplo 6123-4567.';return}
+  $('#err').textContent='';
+  S={st:'pending',left:TTL,iv:null,ord:'ORD-'+Math.floor(10000+Math.random()*90000),ph:d};
+  log('POST /api/pagos/yappy',{orderId:S.ord,phone:'+507'+d,subtotal:sub,tax:tax,total:total});
+  log('Pedido creado en estado "pendiente". Solicitud enviada al +507 '+fp(d)+'.');
+  $('#wph').textContent='+507 '+fp(d);$('#wl').textContent=TTL;
+  show('wait');screen();
+  S.iv=setInterval(tick,1000);
+}
+
+function answer(res){
+  if(S.st!=='pending')return;
+  clearInterval(S.iv);S.st=res;
+  log('Callback de Yappy → POST /api/pagos/yappy/callback',{orderId:S.ord,status:res,transactionId:'SIM-'+Math.floor(1e6+Math.random()*9e6),amount:total});
+  const dn=$('#doneView');
+  if(res==='confirmado'){
+    const fee=Math.round(total)*0+Math.round(total*1)/100, feeTax=Math.round(fee*7)/100, net=Math.round((total-fee-feeTax)*100)/100;
+    log('Pedido '+S.ord+' marcado como "pagado". Stock descontado: '+units+' unidades.');
+    log('Correo de confirmación puesto en cola.');
+    dn.innerHTML=`<div class="big" style="color:var(--ok)">✔</div><h3>¡Pedido confirmado!</h3><p style="color:var(--mut);margin:6px 0">Orden ${S.ord} · ${f(total)} pagados</p><div class="sum"><div><span>Comisión simulada (1%)</span><span>${f(fee)}</span></div><div><span>ITBMS sobre comisión</span><span>${f(feeTax)}</span></div><div><b>Neto para la tienda</b><b>${f(net)}</b></div></div><button class="alt" id="again">Hacer otro pedido</button>`;
+  }else{
+    const txt=res==='rechazado'?'Rechazaste el pago en tu app.':'No confirmaste a tiempo y la solicitud venció.';
+    log('Pedido '+S.ord+' marcado como "'+(res==='rechazado'?'rechazado':'expirado')+'". El stock no se modifica.');
+    dn.innerHTML=`<div class="big" style="color:var(--bad)">${res==='rechazado'?'✖':'⏱'}</div><h3>El pago no se completó</h3><p style="color:var(--mut);margin:6px 0">${txt} Tu carrito sigue guardado.</p><button class="alt" id="again">Intentar de nuevo</button>`;
+  }
+  $('#again').onclick=()=>{S={st:'idle',left:TTL,iv:null,ord:'',ph:''};screen();show('form')};
+  show('done');screen();
+}
+
+$('#ph').addEventListener('input',e=>{
+  let d=e.target.value.replace(/\D/g,'').slice(0,8);
+  e.target.value=d.length>4?fp(d):d;
+});
+$('#ph').addEventListener('keydown',e=>{if(e.key==='Enter')pay()});
+$('#payBtn').onclick=pay;
+
+function setM(m){
+  document.querySelectorAll('.m').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  ['yappy','card','cash'].forEach(x=>{$('#p-'+x).hidden=x!==m;$('#side-'+x).hidden=x!==m});
+}
+document.querySelectorAll('.m').forEach(b=>b.onclick=()=>setM(b.dataset.m));
+const g=id=>$(id).value;
+const oid=()=>'ORD-'+Math.floor(10000+Math.random()*90000);
+function fin(ok,title,msg){
+  $('#doneView').innerHTML=`<div class="big" style="color:var(--${ok?'ok':'bad'})">${ok?'✔':'✖'}</div><h3>${title}</h3><p style="color:var(--mut);margin:6px 0">${msg}</p><button class="alt" id="again">${ok?'Hacer otro pedido':'Intentar de nuevo'}</button>`;
+  $('#again').onclick=()=>{S={st:'idle',left:TTL,iv:null,ord:'',ph:''};screen();show('form')};
+  show('done');
+}
+
+$('#cn').addEventListener('input',e=>{
+  const d=e.target.value.replace(/\D/g,'').slice(0,16);
+  e.target.value=d.replace(/(.{4})/g,'$1 ').trim();
+  $('#ccn').textContent=d.padEnd(16,'•').replace(/(.{4})/g,'$1 ').trim();
+  $('#ccb').textContent=d[0]==='4'?'VISA':d[0]==='5'?'Mastercard':'';
+});
+$('#cm').addEventListener('input',e=>{$('#ccm').textContent=e.target.value.toUpperCase()||'NOMBRE APELLIDO'});
+$('#ce').addEventListener('input',e=>{
+  const d=e.target.value.replace(/\D/g,'').slice(0,4);
+  e.target.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;
+  $('#cce').textContent=e.target.value||'MM/AA';
+});
+$('#cv').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,3)});
+
+$('#cardBtn').onclick=()=>{
+  const n=g('#cn').replace(/\s/g,''),[mm,yy]=g('#ce').split('/').map(Number),now=new Date();
+  let e='';
+  if(n.length!==16)e='El número de tarjeta debe tener 16 dígitos.';
+  else if(!g('#cm').trim())e='Escribe el nombre como aparece en la tarjeta.';
+  else if(!(mm>=1&&mm<=12)||!yy||(2000+yy)*12+mm<now.getFullYear()*12+now.getMonth()+1)e='Revisa el vencimiento (MM/AA).';
+  else if(g('#cv').length!==3)e='El CVV tiene 3 dígitos.';
+  $('#err2').textContent=e;if(e)return;
+  const ord=oid(),last=n.slice(-4);
+  log('POST /api/pagos/tarjeta',{orderId:ord,tarjeta:'•••• '+last,total:total});
+  log('El número completo se tokeniza y nunca se guarda en nuestro servidor.');
+  show('proc');
+  setTimeout(()=>{
+    const ok=n!=='4000000000000002';
+    log('Respuesta del banco',{orderId:ord,status:ok?'aprobado':'rechazado',codigoAutorizacion:ok?'A'+Math.floor(1e5+Math.random()*9e5):null,motivo:ok?null:'fondos_insuficientes'});
+    if(ok){log('Pedido '+ord+' marcado como "pagado". Stock descontado: '+units+' unidades.');fin(true,'¡Pago aprobado!','Orden '+ord+' · '+f(total)+' con tarjeta •••• '+last)}
+    else fin(false,'Tarjeta rechazada','El banco indicó fondos insuficientes. Prueba con otra tarjeta.');
+  },1800);
+};
+
+$('#cb').addEventListener('input',()=>{const b=Number(g('#cb'));$('#chg').textContent=b>=total?'Cambio a devolver: '+f(b-total):''});
+$('#cashBtn').onclick=()=>{
+  const b=Number(g('#cb'));
+  if(!(b>=total)){$('#err3').textContent='El billete debe cubrir al menos '+f(total)+'.';return}
+  $('#err3').textContent='';
+  const ord=oid(),code='EP-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  let q='';for(let i=0;i<21;i++)for(let j=0;j<21;j++)if((i<7&&j<7)||Math.random()<.5)q+=`<rect x="${j}" y="${i}" width="1" height="1"/>`;
+  $('#voucher').innerHTML=`<svg viewBox="0 0 21 21" class="qr" fill="currentColor" aria-hidden="true">${q}</svg><div class="vc">${code}</div><div class="vs">Pendiente de cobro · válido 48 h</div><div class="vt">${f(total)}</div>`;
+  log('POST /api/pagos/efectivo',{orderId:ord,total:total,billete:b,cambio:Number((b-total).toFixed(2)),comprobante:code});
+  log('Pedido '+ord+' en estado "pendiente de cobro". Stock reservado.');
+  $('#doneView').innerHTML=`<div class="big">⏳</div><h3>Pedido reservado</h3><p style="color:var(--mut);margin:6px 0">Pagarás ${f(total)} en efectivo al recibir. Llevaremos cambio de ${f(b-total)}.</p><button class="pay" id="cobro">Simular cobro en la entrega</button>`;
+  show('done');
+  $('#cobro').onclick=()=>{
+    log('Confirmación del repartidor → POST /api/pagos/efectivo/confirmar',{orderId:ord,status:'cobrado'});
+    log('Pedido '+ord+' marcado como "pagado". Stock descontado: '+units+' unidades.');
+    $('.vs').textContent='Cobrado';
+    fin(true,'¡Pedido entregado y cobrado!','Orden '+ord+' · '+f(total)+' en efectivo');
+  };
+};
+screen();
+log('Servidor simulado listo. Escribe un número y presiona "Pagar con Yappy".');
+</script>
+</body>
+</html>

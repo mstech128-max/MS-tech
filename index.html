@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>M&amp;S Tech - Tienda Virtual</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="index">
+
+  <!-- Menú Lateral / Hamburguesa -->
+  <div id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h2>Categorías</h2>
+      <button id="close-sidebar" class="btn-close">&times;</button>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#" data-categoria="todas" class="cat-link active">🌐 Todos los Productos</a></li>
+      <li><a href="#" data-categoria="Smartphones" class="cat-link">📱 Smartphones y Accesorios</a></li>
+      <li><a href="#" data-categoria="Laptops" class="cat-link">💻 Laptops y Computadoras</a></li>
+      <li><a href="#" data-categoria="Audio" class="cat-link">🎧 Audio y Auriculares</a></li>
+      <li><a href="#" data-categoria="Gaming" class="cat-link">🎮 Gaming y Componentes</a></li>
+      <li><a href="#" data-categoria="Gadgets" class="cat-link">⌚ Smartwatches y Gadgets</a></li>
+      <li style="border-top: 1px solid var(--bd); margin-top: 12px; padding-top: 10px;">
+        <a href="promociones.html" class="cat-link">🔥 Promociones y Ofertas</a>
+      </li>
+      <li><a href="acerca.html" class="cat-link">ℹ️ Acerca de M&amp;S Tech</a></li>
+      <li><a href="contacto.html" class="cat-link">✉️ Contáctenos</a></li>
+    </ul>
+  </div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="header-left">
+      <button id="btn-hamburguesa" class="btn-hamburguesa" title="Menú de categorías">☰</button>
+      <div class="logo">
+        <a href="index.html">
+          <img src="logo.png" alt="M&amp;S Tech Logo">
+        </a>
+      </div>
+    </div>
+
+    <!-- Nombre de la tienda centrado -->
+    <div class="header-center">
+      <a href="index.html" class="brand-title">M&amp;S <span>TECH</span></a>
+    </div>
+
+    <div class="header-right">
+      <button id="btn-auth" class="btn-auth">👤 Iniciar Sesión / Registro</button>
+      <a href="carrito.html" id="btn-carrito-icono" class="btn-carrito">
+        🛒 Carrito (<span id="contador-carrito">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Banner Hero Dinámico con Productos -->
+    <section class="hero-banner" id="hero-banner">
+      <button type="button" class="hero-nav prev" id="hero-prev" aria-label="Producto anterior">‹</button>
+      <button type="button" class="hero-nav next" id="hero-next" aria-label="Siguiente producto">›</button>
+
+      <div class="hero-content">
+        <span class="hero-badge" id="hero-badge">🔥 DESTACADO DEL DÍA</span>
+        <h1 id="hero-title">Cargando producto destacado...</h1>
+        <p id="hero-desc">Usa el cupón <code>MSTECH10</code> al pagar y obtén un <strong>10% de descuento</strong>.</p>
+        <div class="hero-actions">
+          <button type="button" class="hero-btn-primary" id="hero-add-btn">+ Añadir al carrito</button>
+          <a href="promociones.html" class="hero-btn-secondary">Ver Promociones</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <span class="hero-price-tag" id="hero-price">$0.00</span>
+        <img id="hero-img" src="https://placehold.co/400x260/1a0654/38bdf8/png?text=M%26S+Tech" alt="Producto Destacado">
+      </div>
+
+      <div class="hero-dots" id="hero-dots"></div>
+    </section>
+
+    <div class="titulo-seccion" style="margin-bottom: 12px;">
+      <h2 id="titulo-categoria" style="font-size: 22px;">Todos los Productos</h2>
+      <p class="sub">Encuentra la mejor tecnología al mejor precio.</p>
+    </div>
+
+    <section class="slip">
+      <h2>Catálogo de Productos</h2>
+      <div id="catalogo" class="grid-productos"></div>
+    </section>
+  </main>
+
+  <!-- Modal de Autenticación (Login / Registro) -->
+  <div id="modal-auth" class="modal-auth hidden">
+    <div class="modal-content">
+      <button id="close-auth" class="close-modal">&times;</button>
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active">Iniciar Sesión</button>
+        <button id="tab-register" class="auth-tab">Registrarse</button>
+      </div>
+
+      <form id="form-login" class="auth-form">
+        <h3>Bienvenido de nuevo</h3>
+        <label>Correo Electrónico</label>
+        <input type="email" id="login-email" class="fld" required placeholder="tu@correo.com">
+        <label>Contraseña</label>
+        <input type="password" id="login-pass" class="fld" required placeholder="••••••••">
+        <p class="err" id="err-login"></p>
+        <button type="submit" class="pay">Ingresar</button>
+      </form>
+
+      <form id="form-register" class="auth-form hidden">
+        <h3>Crea tu cuenta en M&amp;S Tech</h3>
+        <label>Correo Electrónico</label>
+        <input type="email" id="reg-email" class="fld" required placeholder="tu@correo.com">
+        <label>Contraseña</label>
+        <input type="password" id="reg-pass" class="fld" required placeholder="Mínimo 6 caracteres">
+        <p class="err" id="err-reg"></p>
+        <button type="submit" class="pay">Crear Cuenta</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 M&amp;S Tech Panamá · Todos los derechos reservados</p>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="promociones.html">Promociones</a>
+      <a href="acerca.html">Acerca de</a>
+      <a href="contacto.html">Contáctenos</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
